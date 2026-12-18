@@ -37,6 +37,24 @@ const run = async () => {
             const {id} = req.params ;
             const result = await coursesCollection.findOne({_id: new ObjectId(id)})
             res.send(result);
+        }) 
+
+        app.patch('/courses/:id', async(req, res) => {
+            const {id} = req.params ;
+            const updatedData = req.body
+            const result = await coursesCollection.updateOne(
+                {_id: new ObjectId(id)},
+                {$set: updatedData}
+            )
+            res.send(result);
+        })  
+
+        app.delete('/courses/:id', async(req, res) => {
+            const {id} = req.params ;
+            const result = await coursesCollection.deleteOne(
+                {_id: new ObjectId(id)}
+            )
+            res.send(result);
         })        
         
         
