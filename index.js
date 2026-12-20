@@ -18,7 +18,7 @@ app.get('/', (req, res) => {
 const client = new MongoClient(process.env.MONGODB_URI);
 
 const JWKS = createRemoteJWKSet(
-    new URL('http://localhost:3000/api/auth/jwks')
+    new URL(`${process.env.Client_url}/api/auth/jwks`)
 )
 
 const verifyToken = async (req, res, next) => {
@@ -48,7 +48,7 @@ const verifyToken = async (req, res, next) => {
 
 const run = async () => {
     try {
-        await client.connect();
+        // await client.connect();
         const db = client.db('learnnest')
         const coursesCollection = db.collection('courses');
         const enrolledCourseCollection = db.collection('enrolledCourse')
@@ -110,7 +110,7 @@ const run = async () => {
         });
 
 
-        await client.db('admin').command({ ping: 1 });
+        // await client.db('admin').command({ ping: 1 });
         console.log("You successfully connected to MongoDB!");
     } catch (err) {
         console.dir(err);
