@@ -127,6 +127,10 @@ const run = async () => {
 
 run()
 
-app.listen(port, () => {
-    console.log(`Example app listening on port ${port}`)
-})
+if (!process.env.VERCEL) {
+    app.listen(port, () => {
+        console.log(`Example app listening on port ${port}`);
+    });
+}
+
+module.exports = app;
