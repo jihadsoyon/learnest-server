@@ -66,11 +66,17 @@ const run = async () => {
 
         app.get('/courses/:id', verifyToken, async (req, res) => {
             const { id } = req.params;
-            const result = await coursesCollection.findOne({ _id: new ObjectId(id) })
+            if (!ObjectId.isValid(id)) {
+                return res.status(400).send({ message: 'Invalid ID format' });
+            }
+            const result = await coursesCollection.findOne({ _id: new ObjectId(id) });
+            if (!result) {
+                return res.status(404).send({ message: 'Course not found' });
+            }
             res.send(result);
-        })
+        });
 
-        app.patch('/courses/:id',verifyToken, async (req, res) => {
+        app.patch('/courses/:id', verifyToken, async (req, res) => {
             const { id } = req.params;
             const updatedData = req.body
             const result = await coursesCollection.updateOne(
@@ -88,7 +94,7 @@ const run = async () => {
             res.send(result);
         })
 
-        app.post('/enrolledCourse',verifyToken, async (req, res) => {
+        app.post('/enrolledCourse', verifyToken, async (req, res) => {
             const enrolledCourseData = req.body;
             const result = await enrolledCourseCollection.insertOne(enrolledCourseData)
             res.send(result);
